@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seller Dashboard</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-success">
+  <div class="container">
+    <a class="navbar-brand" href="/">🏪 Seller Panel</a>
+    <div>
+      <a href="/seller/products" class="btn btn-outline-light btn-sm me-2">Products</a>
+      <a href="/seller/orders" class="btn btn-outline-light btn-sm me-2">Orders</a>
+      <form method="post" action="/logout" style="display:inline">
+        <button class="btn btn-outline-light btn-sm" type="submit">Logout</button>
+      </form>
+    </div>
+  </div>
+</nav>
+<div class="container py-4">
+  <h2>Welcome, <span th:text="${seller.storeName}"></span> 🏪</h2>
+  <div class="row mt-4">
+    <div class="col-md-4">
+      <div class="card text-center shadow">
+        <div class="card-body">
+          <h5>My Products</h5>
+          <p class="display-6" th:text="${products.size()}">0</p>
+          <a href="/seller/products" class="btn btn-sm btn-primary">Manage</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center shadow">
+        <div class="card-body">
+          <h5>Pending Orders</h5>
+          <p class="display-6" th:text="${orders.size()}">0</p>
+          <a href="/seller/orders" class="btn btn-sm btn-primary">View</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card text-center shadow">
+        <div class="card-body">
+          <h5>Status</h5>
+          <p class="display-6"><span class="badge" th:classappend="'bg-' + (${seller.sellerStatus} == 'APPROVED' ? 'success' : 'warning')" th:text="${seller.sellerStatus}"></span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <h3 class="mt-5">Quick Actions</h3>
+  <a href="/seller/products/add" class="btn btn-success">+ Add New Product</a>
+</div>
+</body>
+</html>

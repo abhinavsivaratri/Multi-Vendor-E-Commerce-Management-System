@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Details</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="/">🛒 Store</a>
+    <a href="/orders" class="btn btn-outline-light btn-sm">Back to Orders</a>
+  </div>
+</nav>
+<div class="container py-4">
+  <h2>Order #<span th:text="${order.orderId}"></span></h2>
+  <div class="row">
+    <div class="col-md-6">
+      <h4>Order Information</h4>
+      <p><strong>Date:</strong> <span th:text="${#dates.format(order.orderDate, 'dd-MM-yyyy HH:mm')}"></span></p>
+      <p><strong>Status:</strong> <span class="badge bg-info" th:text="${order.status}"></span></p>
+      <p><strong>Total Amount:</strong> Rs. <span th:text="${order.totalAmount}"></span></p>
+      <p><strong>Shipping Address:</strong> <span th:text="${order.shippingAddress}"></span></p>
+    </div>
+    <div class="col-md-6">
+      <h4>Payment Information</h4>
+      <p th:if="${order.payment}"><strong>Payment Status:</strong> <span class="badge bg-success" th:text="${order.payment.paymentStatus}"></span></p>
+      <p th:if="${order.payment}"><strong>Payment Type:</strong> <span th:text="${order.payment.paymentType}"></span></p>
+      <p th:if="${order.shipment}"><strong>Delivery Status:</strong> <span th:text="${order.shipment.deliveryStatus}"></span></p>
+      <p th:if="${order.shipment}"><strong>Tracking:</strong> <span th:text="${order.shipment.trackingNumber}"></span></p>
+    </div>
+  </div>
+  <h4 class="mt-4">Order Items</h4>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Product</th>
+        <th>Price</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="item : ${order.orderItems}">
+        <td th:text="${item.product.name}"></td>
+        <td>Rs. <span th:text="${item.priceAtOrder}"></span></td>
+        <td th:text="${item.quantity}"></td>
+        <td>Rs. <span th:text="${item.subtotal}"></span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

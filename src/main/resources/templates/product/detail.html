@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${product.name}"></title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="/">🛒 Store</a>
+    <a href="/products" class="btn btn-outline-light btn-sm">Back to Products</a>
+  </div>
+</nav>
+<div class="container py-4">
+  <div class="row">
+    <div class="col-md-4">
+      <img th:src="${#strings.isEmpty(product.imageUrl) ? 'https://via.placeholder.com/600x400?text=No+Image' : product.imageUrl}" class="img-fluid rounded" alt="Product Image">
+    </div>
+    <div class="col-md-8">
+      <h2 th:text="${product.name}"></h2>
+      <p class="text-muted" th:text="${product.description}"></p>
+      <h3 class="text-primary">Rs. <span th:text="${product.price}"></span></h3>
+      <p><strong>Category:</strong> <span th:text="${product.category}"></span></p>
+      <p><strong>Stock:</strong> <span th:text="${product.stock}"></span> units available</p>
+      <div class="mt-4">
+        <form th:action="@{/cart/add}" method="post" style="display:inline">
+          <input type="hidden" name="productId" th:value="${product.productId}">
+          <input type="number" name="quantity" value="1" min="1" max="10" class="form-control" style="width:100px;display:inline-block;">
+          <button type="submit" class="btn btn-success btn-lg">Add to Cart</button>
+        </form>
+        <form th:action="@{/wishlist/add/{id}(id=${product.productId})}" method="post" style="display:inline">
+          <button type="submit" class="btn btn-outline-danger btn-lg">❤️ Add to Wishlist</button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <hr>
+  <h3>Customer Reviews</h3>
+  <div th:each="review : ${reviews}" class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title"><span th:text="${review.customer.name}"></span> - <span th:text="${review.rating}"></span> ⭐</h5>
+      <p class="card-text" th:text="${review.comment}"></p>
+      <small class="text-muted" th:text="${#dates.format(review.reviewDate, 'dd-MM-yyyy')}"></small>
+    </div>
+  </div>
+  <form th:action="@{/reviews/add}" method="post" class="mt-4">
+    <input type="hidden" name="productId" th:value="${product.productId}">
+    <h4>Leave a Review</h4>
+    <div class="mb-3">
+      <label for="rating" class="form-label">Rating</label>
+      <select class="form-control" id="rating" name="rating" required>
+        <option value="">Select rating</option>
+        <option value="1">1 ⭐</option>
+        <option value="2">2 ⭐</option>
+        <option value="3">3 ⭐</option>
+        <option value="4">4 ⭐</option>
+        <option value="5">5 ⭐</option>
+      </select>
+    </div>
+    <div class="mb-3">
+      <label for="comment" class="form-label">Comment</label>
+      <textarea class="form-control" id="comment" name="comment" rows="3" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Post Review</button>
+  </form>
+</div>
+</body>
+</html>

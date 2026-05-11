@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Monitor Orders</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-danger">
+  <div class="container"><a class="navbar-brand" href="/admin/dashboard">🔧 Admin Panel</a></div>
+</nav>
+<div class="container py-4">
+  <h2>All Orders</h2>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Order ID</th>
+        <th>Customer</th>
+        <th>Amount</th>
+        <th>Status</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr th:each="order : ${orders}">
+        <td>#<span th:text="${order.orderId}"></span></td>
+        <td th:text="${order.customer.name}"></td>
+        <td>Rs. <span th:text="${order.totalAmount}"></span></td>
+        <td><span class="badge bg-info" th:text="${order.status}"></span></td>
+        <td th:text="${#dates.format(order.orderDate, 'dd-MM-yyyy')}"></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>

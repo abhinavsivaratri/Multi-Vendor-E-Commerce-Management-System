@@ -1,0 +1,76 @@
+Perfect! Build successful! ✅
+
+The Maven build completed successfully:
+
+Build Status: [INFO] BUILD SUCCESS
+Time: 10.399 seconds
+JAR Created: multivendor-ecommerce-1.0.0.jar
+Location: target
+Your Spring Boot application is now ready. You can run it with:
+
+Or directly:
+
+The application will start on http://localhost:8080 with:
+
+H2 Database Console: http://localhost:8080/h2-console
+Login Page: http://localhost:8080/login
+Home: http://localhost:8080/
+Test credentials (from data.sql):
+
+Admin
+Email: admin@store.com
+Password: password123
+Seller
+Email: seller1@store.com
+Password: password123
+Seller
+Email: seller2@store.com
+Password: password123
+Customer
+Email: alice@example.com
+Password: password123
+Customer
+Email: bob@example.com
+Password: password123
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+For H2 Console, use these exact values:
+
+JDBC URL: jdbc:h2:mem:ecommercedb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+User Name: sa
+Password: leave it blank
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+If you ever see this again:
+
+Find process on 8080:
+Get-NetTCPConnection -LocalPort 8080 -State Listen
+Kill it (replace PID):
+Stop-Process -Id PID -Force
+Start app again:
+mvn spring-boot:run

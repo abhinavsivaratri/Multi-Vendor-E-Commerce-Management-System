@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400" role="img" aria-label="Silk Saree">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#be185d"/>
+      <stop offset="100%" stop-color="#4c0519"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" rx="28" fill="url(#bg)"/>
+  <path d="M180 90h240l-28 64 28 156-92 38-52-18-52 18-92-38 28-156z" fill="#fff7ed" opacity="0.95"/>
+  <path d="M220 120h160M205 160h190M192 200h216M205 240h190" stroke="#be185d" stroke-width="8" opacity="0.55"/>
+  <text x="50%" y="360" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" fill="#ffffff">Silk Saree</text>
+</svg>

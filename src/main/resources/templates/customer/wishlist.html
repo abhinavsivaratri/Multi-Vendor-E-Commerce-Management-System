@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Wishlist</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="/">🛒 My Wishlist</a>
+    <a href="/products" class="btn btn-outline-light btn-sm">Browse More</a>
+  </div>
+</nav>
+<div class="container py-4">
+  <h2>❤️ My Wishlist</h2>
+  <div class="row mt-4">
+    <div th:each="product : ${wishlist.products}" class="col-md-4 mb-4">
+      <div class="card h-100 shadow-sm">
+        <img th:src="${#strings.isEmpty(product.imageUrl) ? 'https://via.placeholder.com/600x400?text=No+Image' : product.imageUrl}" class="card-img-top" alt="Product" style="height:200px;object-fit:cover">
+        <div class="card-body">
+          <h5 class="card-title" th:text="${product.name}"></h5>
+          <p class="text-primary fw-bold">Rs. <span th:text="${product.price}"></span></p>
+          <div class="btn-group w-100" role="group">
+            <a th:href="@{/products/{id}(id=${product.productId})}" class="btn btn-sm btn-primary">View</a>
+            <form th:action="@{/wishlist/remove/{id}(id=${product.productId})}" method="post" style="display:inline">
+              <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div th:if="${wishlist.products.empty}" class="alert alert-info">Your wishlist is empty</div>
+</div>
+</body>
+</html>
