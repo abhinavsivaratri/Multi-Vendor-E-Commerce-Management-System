@@ -4,26 +4,7 @@
 
 ---
 
-## ⚡ CODEX INSTRUCTIONS — READ THIS FIRST
-
-You are Codex inside VS Code. Your job is to generate a **complete, fully working Spring Boot Java web application** from scratch based on every specification in this README. Do not skip any section. Generate every file listed. The application must compile and run with `mvn spring-boot:run` without errors.
-
-**Rules for Codex:**
-- Use **Java 17**, **Spring Boot 3.2.x**, **Spring MVC**, **Spring Security**, **Spring Data JPA**
-- Use **Thymeleaf** for all HTML templates with **Bootstrap 5** via CDN
-- Use **H2 in-memory database** (auto-configured) so no external DB setup is needed
-- Use **Maven** (`pom.xml`) as the build tool
-- Generate **all files** — entities, repositories, services, controllers, templates, config, and SQL data
-- Follow the **exact package structure** defined below
-- Implement **all 4 design patterns** exactly as described
-- Implement **5 major + 5 minor features** (the +1 extra feature is Wishlist for major and Coupon/Discount for minor)
-- Every HTML page must have a **navigation bar** with role-based links
-- **Do not use Lombok** — write all getters/setters manually
-- The app must auto-seed test data via `data.sql` on startup
-
----
-
-## 📁 EXACT PROJECT STRUCTURE TO GENERATE
+## 📁 PROJECT STRUCTURE 
 
 ```
 multivendor-ecommerce/
